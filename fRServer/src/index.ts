@@ -2,8 +2,11 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
-dotenv.config();
+
 const app = express();
+// dotenv:从.env文件里读取键值对，加载到当前进程的环境变量中‌，让配置和代码分离。
+// dotenv.config()是执行加载动作的方法，调用后即可通过 process.env 读取配置
+dotenv.config();
 const port = process.env.PORT || 3001;
 
 app.use(cors());
@@ -19,6 +22,7 @@ app.post("/api/chat", async (req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("Connection", "keep-alive");
+    res.flushHeaders();
 
     const answerText = `问题：${question}。FinRegAI 金融规范问答助手，目前为模拟流式返回。后续对接大模型后，将根据金融业务知识库给出对应规范说明。`;
 

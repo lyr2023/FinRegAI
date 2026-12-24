@@ -23,7 +23,7 @@ export function useSSE() {
         closeSSE();
 
         try {
-            // EventSource 原生不支持 POST，这里用 fetch + Readable 方案更适合我们
+            // EventSource 原生不支持 POST，这里用 fetch + Readable 方案
             const res = await fetch(url, {
                 method: 'POST',
                 headers: {
